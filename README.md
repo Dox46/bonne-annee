@@ -23,4 +23,6 @@ Crédits des images, de la musique et des polices : `CREDITS.txt`.
 
 ## Mise en ligne (GitHub Pages)
 
-Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)` → Save. Renseigner ensuite `og:image` (`og.jpg`) et `og:url` avec l'adresse complète dans `index.html`, pour l'aperçu WhatsApp.
+Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)` → Save.
+
+Adresse : https://dox46.github.io/bonne-annee/. Si elle change, mettre à jour `og:url` et `og:image` dans `index.html`, sinon l'aperçu WhatsApp n'aura plus d'image.
