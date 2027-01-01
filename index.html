@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonne année : une lettre animée à envoyer</title>
+<meta name="description" content="Écris un mot, envoie le lien : ton proche ouvre une lettre et le compte à rebours commence, en musique.">
+<meta property="og:title" content="Une lettre t'attend pour la nouvelle année 🎆">
+<meta property="og:description" content="Ouvre-la, monte le son, et compte jusqu'à minuit.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="bar top"></div><div class="bar bottom"></div>
+<button id="sound" type="button" hidden><i></i><i></i><i></i><i></i><i></i></button>
+
+<main id="home" hidden>
+  <h1>Bonne année</h1>
+  <p class="lead">Écris un mot à quelqu'un. Sa lettre s'ouvre sur une fête au-dessus de la ville, en musique.</p>
+  <form id="form" class="paper">
+    <label for="to">Pour qui ?</label>
+    <input id="to" maxlength="40" required autocomplete="off" placeholder="Son prénom">
+    <label for="msg">Ton message</label>
+    <textarea id="msg" maxlength="240" rows="4" required></textarea>
+    <button id="idea" class="link" type="button">Proposer un autre message</button>
+    <label for="from">De la part de</label>
+    <input id="from" maxlength="40" required autocomplete="name" placeholder="Ton prénom">
+    <button class="main" type="submit">Créer la lettre</button>
+  </form>
+  <section id="share" class="paper" hidden aria-live="polite">
+    <h2 id="shareTitle" tabindex="-1"></h2>
+    <p>Envoie ce lien. Le message est dans le lien lui-même : toute personne qui l'a peut le lire.</p>
+    <input id="url" readonly aria-label="Lien de la lettre">
+    <button id="native" class="main" type="button" hidden>Partager</button>
+    <a id="wa" class="main green" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <button id="copy" class="plain" type="button">Copier le lien</button>
+    <div class="row">
+      <button id="preview" class="link" type="button">Voir la lettre</button>
+      <button id="edit" class="link" type="button">Modifier</button>
+      <button id="another" class="link" type="button">Écrire à quelqu'un d'autre</button>
+    </div>
+  </section>
+</main>
+
+<main id="letter" hidden>
+  <button id="envelope" type="button">
+    <span class="sheet"></span><span class="pocket"></span><span class="flap"></span><span class="seal" id="seal" aria-hidden="true"></span>
+    <span class="addr"><span>Pour</span><b id="envTo"></b></span>
+  </button>
+  <p id="envFrom"></p>
+  <p class="hint">Touche l'enveloppe pour l'ouvrir. Monte le son.</p>
+</main>
+
+<main id="film" hidden>
+  <p id="caption" aria-live="polite"></p>
+  <p id="credit"></p>
+  <p id="count" aria-hidden="true"></p>
+  <div id="finale" hidden>
+    <h1 id="wish"></h1>
+    <p id="text"></p>
+    <p id="sign"></p>
+  </div>
+  <div id="after" hidden>
+    <button id="reply" class="main" type="button"></button>
+    <button id="replay" class="plain light" type="button">Revoir</button>
+    <a id="song" href="https://www.youtube.com/watch?v=Ve9dbChhzik" target="_blank" rel="noopener">Écouter « This Year (Blessings) » de Victor Thompson</a>
+  </div>
+  <button id="skip" class="corner left" type="button">Passer</button>
+</main>
+<script src="music.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
