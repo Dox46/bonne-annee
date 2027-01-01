@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bonne année 2027 : un petit film pour toi</title>
-<meta name="description" content="Un film de 40 secondes pour fêter la nouvelle année. Regarde-le, ajoute ton prénom et envoie-le à ton tour.">
+<title>Bonne année 2027, c'est pour toi</title>
+<meta name="description" content="Ouvre, fais défiler, choisis ta bénédiction, puis envoie tes vœux à ton tour.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bonne année 2027">
-<meta property="og:description" content="Un petit film pour toi. 40 secondes, avec musique.">
+<meta property="og:description" content="Quelqu'un pense à toi. Ouvre et monte le son.">
 <meta property="og:url" content="https://dox46.github.io/bonne-annee/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://dox46.github.io/bonne-annee/og.jpg">
@@ -21,33 +21,77 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/shrikhand-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-ecran="accueil">
-<div id="ecran" aria-hidden="true"><video id="video" muted playsinline webkit-playsinline disablepictureinpicture></video><div id="photo"></div><div id="voile"></div></div>
-<div class="bande haut"></div><div class="bande bas"></div>
+<body>
+<button id="son" type="button" hidden aria-label="Lancer la chanson"><i></i><i></i><i></i><i></i><i></i></button>
 
-<p id="texte" aria-live="polite"></p>
-<p id="compte" aria-hidden="true"></p>
-<div id="attente" role="status">Le film arrive…</div>
-<button id="passer" type="button" hidden>Passer</button>
-<button id="pause" type="button" hidden aria-label="Mettre en pause"><i></i><i></i><i></i><i></i><i></i></button>
+<main>
+<section class="scene" id="accueil" style="--l:150">
+  <div class="fixe">
+    <video class="clip fond" data-clip="baie" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="voile"></div>
+    <div class="titre">
+      <h1><span id="appel"></span> <b>Bonne année</b> <em>2027</em></h1>
+      <button id="ouvrir" class="gros" type="button">Ouvrir avec la musique</button>
+      <p>Puis fais défiler la page.</p>
+    </div>
+  </div>
+</section>
 
-<main id="accueil">
-  <h1><span id="appel"></span> <b>Bonne année</b> <em>2027</em></h1>
-  <button id="lancer" class="gros" type="button">Regarder le film</button>
-  <p>40 secondes, avec musique. Monte le son.</p>
-  <p class="petit">Gratuit, sans publicité, rien à installer.</p>
-</main>
+<section class="scene" id="adieu" style="--l:260">
+  <div class="fixe">
+    <video class="clip fond" data-clip="ville" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="voile"></div>
+    <p class="chiffres" aria-hidden="true"><b>2</b><b>0</b><b>2</b><b>6</b></p>
+    <h2 class="phrase">2026 s'en va.</h2>
+  </div>
+</section>
 
-<main id="carte" hidden>
-  <section id="lettre">
-    <h1 id="voeu" tabindex="-1"></h1>
+<section class="scene" id="ensemble" style="--l:340">
+  <div class="fixe">
+    <h2><span>On a traversé</span> <span>tout ça</span> <span>ensemble.</span></h2>
+    <div class="carte c1"><video class="clip " data-clip="feu" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="carte c2"><video class="clip " data-clip="cierges" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="carte c3"><video class="clip " data-clip="famille" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="carte c4"><video class="clip " data-clip="danse" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  </div>
+</section>
+
+<section class="scene" id="encore" style="--l:190">
+  <div class="fixe"><div class="fenetre"><video class="clip fond" data-clip="sourire" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div><h2>Et on est encore là.</h2></div>
+</section>
+
+<section class="scene" id="compte" style="--l:520" aria-label="Compte à rebours">
+  <div class="fixe"><video class="clip fond" data-clip="horloge" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="voile"></div><p id="chiffre" aria-hidden="true">10</p><svg id="anneau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></div>
+</section>
+
+<section class="scene" id="minuit" style="--l:330">
+  <div class="fixe"><video class="clip fond" data-clip="eclat" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="trou" aria-hidden="true"></canvas><h2 class="phrase">Bonne année !</h2></div>
+</section>
+
+<section id="langues" aria-hidden="true">
+  <p>Bonne année · Happy New Year · Feliz ano novo · Bonne année · Happy New Year · Feliz ano novo ·</p>
+  <p>Heri ya mwaka mpya · Feliz año nuevo · Dewenati · Heri ya mwaka mpya · Feliz año nuevo · Dewenati ·</p>
+</section>
+
+<section id="benedictions">
+  <h2>Touche ta bénédiction</h2>
+  <div class="grille">
+    <button class="tuile" type="button" data-mot="Santé"><video class="clip " data-clip="sourire" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Santé</span></button>
+    <button class="tuile" type="button" data-mot="Paix"><video class="clip " data-clip="baie" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Paix</span></button>
+    <button class="tuile" type="button" data-mot="Joie"><video class="clip " data-clip="rouge" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Joie</span></button>
+    <button class="tuile" type="button" data-mot="Amour"><video class="clip " data-clip="danse" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Amour</span></button>
+    <button class="tuile" type="button" data-mot="Réussite"><video class="clip " data-clip="etincelle" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Réussite</span></button>
+    <button class="tuile" type="button" data-mot="Bénédictions"><video class="clip " data-clip="couleurs" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><span>Bénédictions</span></button>
+  </div>
+</section>
+
+<section id="fin">
+  <video class="clip fond" data-clip="confettis" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="voile"></div>
+  <div class="dedans">
+  <div id="lettre">
+    <h2 id="voeu"></h2>
     <p id="mot"></p>
     <p id="signe"></p>
     <p id="origine" class="petit">Message écrit par la personne qui t'a envoyé ce lien.</p>
-  </section>
+  </div>
   <form id="tour" novalidate>
     <h2>À ton tour</h2>
-    <label for="de">Ton prénom, pour signer le film</label>
+    <label for="de">Ton prénom, pour signer tes vœux</label>
     <input id="de" maxlength="40" autocomplete="given-name" enterkeyhint="send" aria-describedby="err-de">
     <p id="err-de" class="err" hidden>Écris juste un prénom : 24 lettres au plus, sans chiffre ni lien.</p>
     <details>
@@ -65,18 +109,25 @@
     <div class="rang">
       <button id="partager" class="lien" type="button">Autres applis</button>
       <button id="copier" class="lien" type="button">Copier le lien</button>
-      <button id="revoir" class="lien" type="button">Revoir le film</button>
+      <button id="revoir" class="lien" type="button">Revoir depuis le début</button>
     </div>
     <input id="lien" readonly hidden aria-label="Lien à copier">
   </form>
-  <section id="chanson">
-    <button id="ecouter" class="contour" type="button">Écouter « This Year (Blessings) »<br><span>Victor Thompson, sur Spotify</span></button>
-    <div id="lecteur" hidden></div>
-  </section>
-  <p class="petit pied">Images : Pexels. <a href="CREDITS.txt">Crédits</a></p>
+  <p class="petit pied"><a href="https://open.spotify.com/track/2VGGQdroduj4dIMGPsBzDG" target="_blank" rel="noopener">« This Year (Blessings) » de Victor Thompson, en entier sur Spotify</a><br>Images : Pexels. <a href="CREDITS.txt">Crédits</a></p>
+  </div>
+</section>
 </main>
+
+<div id="plein" role="dialog" aria-modal="true" aria-labelledby="plein-mot" hidden>
+  <video class="fond" muted loop playsinline webkit-playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video><div class="voile"></div>
+  <div class="titre"><h2 id="plein-mot" tabindex="-1"></h2><p id="plein-voeu"></p>
+  <button id="offrir" class="gros" type="button">Envoyer cette bénédiction</button>
+  <button id="fermer" class="lien" type="button">Fermer</button></div>
+</div>
+<aside id="lecteur" aria-label="Lecteur Spotify"><p id="aide" hidden>Touche ▶ pour lancer la chanson</p><div id="spotify"></div></aside>
 <script src="liens.js"></script>
-<script src="film.js"></script>
+<script src="scenes.js"></script>
+<script src="chanson.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

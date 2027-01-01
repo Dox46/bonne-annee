@@ -30,7 +30,7 @@ const Liens = (() => {
         const a = JSON.parse(unb64(hash.slice(3))); if (!Array.isArray(a)) return RIEN;
         return { pour: prenom(a[0]) || '', de: prenom(a[1]) || '', mot: message(a[2]) || '' };
       }
-    } catch { /* lien abîmé : on montre le film universel */ }
+    } catch { /* lien abîmé : on montre les vœux universels */ }
     return RIEN;
   }
   return { prenom, message, ecrire, lire };
