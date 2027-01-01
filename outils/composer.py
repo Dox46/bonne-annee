@@ -55,7 +55,7 @@ for b in range(BARS):                                      # la fête
         for q, m, v in LEAD[c]: P(kalimba(m-12, 1.3) + .6*kalimba(m, 1.3), q, .2*v+.05, .1, .3)
 mix[int(DROP*SR):int(DROP*SR)+SR*3] += mix[N:N+SR*3] * 0
 m = np.tanh(mix[:N] * 1.15); m = m / np.abs(m).max() * .92; m[:400] *= np.linspace(0, 1, 400)[:, None]
-e = lameenc.Encoder(); e.set_bit_rate(128); e.set_in_sample_rate(SR); e.set_channels(2); e.set_quality(2); e.silence()
+e = lameenc.Encoder(); e.set_bit_rate(96); e.set_in_sample_rate(SR); e.set_channels(2); e.set_quality(2); e.silence()
 pcm = (m*32767).astype('<i2'); out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'minuit.mp3')
 open(out, 'wb').write(bytes(e.encode(pcm.tobytes()) + e.flush()))
 for a, b in ((0,8),(8,22),(22,32),(32.3,42),(42,60)): print(f'{a}-{b}s niveau', round(float(np.sqrt((m[int(a*SR):int(b*SR)]**2).mean())), 3))

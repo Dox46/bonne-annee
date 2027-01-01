@@ -1,12 +1,26 @@
-# Bonne année
+# Bonne année 2027
 
-Un site pour envoyer une lettre de Nouvel An animée. On écrit un prénom et un message, on partage le lien. La personne ouvre l'enveloppe : la ville s'allume, l'horloge court vers minuit, la foule compte de dix à un, puis l'année explose en feux d'artifice et le message apparaît.
+Un lien universel : on l'ouvre, on regarde un film de 40 secondes en musique, on ajoute son prénom et on l'envoie à son tour. Personne n'a besoin de passer par l'auteur du site.
 
-- Aucun serveur ni compte : le message est contenu dans la partie `#…` du lien. Il n'est pas chiffré, toute personne qui a le lien peut le lire.
-- HTML, CSS et JavaScript simples, sans étape de construction.
-- Musique : `audio/minuit.mp3`, morceau original généré par `outils/composer.py`. Pour en mettre un autre, voir `TRACK` dans `music.js` (il faut avoir le droit de le diffuser).
-- Polices : Shrikhand et Alegreya Sans (licence SIL Open Font License 1.1).
+## Les liens
 
-## Mettre en ligne avec GitHub Pages
+| Lien | Effet |
+|---|---|
+| `…/` | film universel |
+| `…/#de=Awa` | film signé « Awa » |
+| `…/#l=…` | avec destinataire et message |
 
-Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)` → Save.
+Tout est après le `#` : rien n'est envoyé au serveur, mais rien n'est chiffré non plus. Les prénoms et messages sont filtrés par `liens.js` (ni lien, ni numéro, ni balise).
+
+## Organisation
+
+- `film.js` : la musique est l'horloge, l'image et les textes la suivent. Sans vidéo (réseau faible, économie de données), des photos prennent le relais.
+- `app.js` : écrans et partage. `liens.js` : création et lecture des liens.
+- `outils/monter.py` : montage du film avec ffmpeg. `outils/composer.py` : musique originale.
+- Tests : `node --test tests/liens.test.js`
+
+Crédits des images, de la musique et des polices : `CREDITS.txt`.
+
+## Mise en ligne (GitHub Pages)
+
+Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)` → Save. Renseigner ensuite `og:image` (`og.jpg`) et `og:url` avec l'adresse complète dans `index.html`, pour l'aperçu WhatsApp.

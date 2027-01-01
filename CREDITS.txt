@@ -1,0 +1,26 @@
+# Crédits
+
+Film monté par `outils/monter.py` à partir de vidéos gratuites de Pexels ([licence](https://www.pexels.com/license/)). Les fichiers d'origine ne sont pas dans ce dépôt.
+
+- https://www.pexels.com/video/10718916/
+- https://www.pexels.com/video/16216592/
+- https://www.pexels.com/video/3147227/
+- https://www.pexels.com/video/32163896/
+- https://www.pexels.com/video/33646696/
+- https://www.pexels.com/video/34767729/
+- https://www.pexels.com/video/5617461/
+- https://www.pexels.com/video/5617462/
+- https://www.pexels.com/video/6193110/
+- https://www.pexels.com/video/6193112/
+- https://www.pexels.com/video/6193113/
+- https://www.pexels.com/video/6396120/
+- https://www.pexels.com/video/7012593/
+- https://www.pexels.com/video/7033786/
+- https://www.pexels.com/video/8039293/
+- https://www.pexels.com/video/9160921/
+- https://www.pexels.com/video/9935090/
+
+Les personnes filmées ne sont pas liées à ce site et n'en sont pas les ambassadrices.
+
+Musique : `audio/minuit.mp3`, composition originale générée par `outils/composer.py`.
+Polices : Shrikhand et Alegreya Sans, licence SIL Open Font License 1.1.
