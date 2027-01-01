@@ -18,11 +18,22 @@ function ouvre() {
 }
 function ecran(nom) { document.body.dataset.ecran = nom; ['accueil', 'carte'].forEach(e => $(e).hidden = e !== nom); $('passer').hidden = nom !== 'film'; $('pause').hidden = nom === 'accueil'; scrollTo(0, 0); }
 function peintPause() { $('pause').classList.toggle('arret', Film.pause); $('pause').setAttribute('aria-label', Film.pause ? 'Reprendre' : 'Mettre en pause'); }
-function lance() { Film.lance(() => { ecran('carte'); $('voeu').focus({ preventScroll: true }); }); ecran('film'); peintPause(); }
+function lance() { fermeChanson(); Film.lance(() => { ecran('carte'); $('voeu').focus({ preventScroll: true }); }); ecran('film'); peintPause(); }
 $('lancer').onclick = lance;
 $('revoir').onclick = lance;
 $('passer').onclick = () => Film.passe();
-$('pause').onclick = () => { Film.bascule(); peintPause(); };
+$('pause').onclick = () => { if (Film.pause) fermeChanson(); Film.bascule(); peintPause(); };
+
+// La chanson : lecteur officiel de Spotify, chargé seulement si on le demande. La musique du film se tait.
+const CHANSON = '2VGGQdroduj4dIMGPsBzDG';
+function fermeChanson() { $('lecteur').replaceChildren(); $('lecteur').hidden = true; $('ecouter').hidden = false; }
+$('ecouter').onclick = () => {
+  if (!Film.pause) { Film.bascule(); peintPause(); }
+  const f = Object.assign(document.createElement('iframe'), { src: `https://open.spotify.com/embed/track/${CHANSON}`, title: 'This Year (Blessings), Victor Thompson, sur Spotify', height: 152 });
+  f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen';
+  const a = Object.assign(document.createElement('a'), { href: `https://open.spotify.com/track/${CHANSON}`, target: '_blank', rel: 'noopener', textContent: 'Ouvrir la chanson entière dans Spotify' });
+  $('lecteur').replaceChildren(f, a); $('lecteur').hidden = false; $('ecouter').hidden = true;
+};
 
 // ---------- À ton tour ----------
 const champs = { de: [$('de'), Liens.prenom], pour: [$('pour'), Liens.prenom], mot: [$('message'), Liens.message] };
